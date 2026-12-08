@@ -387,7 +387,9 @@ export const isWorkspaceSlugAvailable = async (
         // so no other workspace may claim it as a custom slug either.
         and(
           eq(workspaces.publicId, workspaceSlug),
-          excludeWorkspaceId ? ne(workspaces.id, excludeWorkspaceId) : undefined,
+          excludeWorkspaceId
+            ? ne(workspaces.id, excludeWorkspaceId)
+            : undefined,
         ),
       ),
     ),
@@ -438,10 +440,7 @@ export const searchBoardsAndCards = async (
   const searchQuery = `%${query}%`;
 
   const boardAccess = memberBoardIds
-    ? or(
-        eq(boards.type, "template"),
-        inArray(boards.id, memberBoardIds),
-      )
+    ? or(eq(boards.type, "template"), inArray(boards.id, memberBoardIds))
     : undefined;
 
   const ticketId = parseTicketId(query.trim());
@@ -541,4 +540,22 @@ export const searchBoardsAndCards = async (
 
   // Ensure we don't exceed the total limit
   return allResults.slice(0, limit);
+};
+
+/**
+ * Archiving hides a workspace from everyone's workspace list without losing
+ * its data; it reuses the soft-delete columns, so unarchive just clears them.
+ */
+export const setArchived = (
+  db: dbClient,
+  args: { workspaceId: number; archived: boolean; userId: string },
+) => {
+  return db
+    .update(workspaces)
+    .set(
+      args.archived
+        ? { deletedAt: new Date(), deletedBy: args.userId }
+        : { deletedAt: null, deletedBy: null },
+    )
+    .where(eq(workspaces.id, args.workspaceId));
 };

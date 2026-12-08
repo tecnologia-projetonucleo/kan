@@ -710,7 +710,7 @@
     "origin": [
       [
         "src/views/board/components/AreaLanesView.tsx",
-        188
+        194
       ],
       [
         "src/views/board/components/CalendarView.tsx",
@@ -778,7 +778,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        542
+        562
       ]
     ],
     "translation": "Ajouter une description... (tapez « / » pour ouvrir les commandes ou « @ » pour mentionner)"
@@ -1060,7 +1060,7 @@
     "origin": [
       [
         "src/views/settings/components/Avatar.tsx",
-        256
+        252
       ]
     ],
     "translation": "Ajustez le recadrage carré pour adapter votre avatar."
@@ -1469,6 +1469,42 @@
       ]
     ],
     "translation": "Archiver le tableau"
+  },
+  "rTO0r5": {
+    "translation": "",
+    "message": "Archive the workspace {0}?",
+    "placeholders": {
+      "0": [
+        "workspace.name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/ArchiveWorkspaceConfirmation.tsx",
+        50
+      ]
+    ]
+  },
+  "8HooJ0": {
+    "translation": "",
+    "message": "Archive workspace",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/ArchiveWorkspaceConfirmation.tsx",
+        69
+      ],
+      [
+        "src/views/settings/WorkspaceSettings.tsx",
+        86
+      ],
+      [
+        "src/views/settings/WorkspaceSettings.tsx",
+        97
+      ]
+    ]
   },
   "TdfEV7": {
     "message": "Archived",
@@ -2078,7 +2114,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        429
+        449
       ]
     ],
     "translation": ""
@@ -2508,7 +2544,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        419
+        439
       ]
     ],
     "translation": ""
@@ -2983,8 +3019,12 @@
         246
       ],
       [
+        "src/views/settings/components/ArchiveWorkspaceConfirmation.tsx",
+        58
+      ],
+      [
         "src/views/settings/components/Avatar.tsx",
-        287
+        283
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -3229,11 +3269,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        88
+        90
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        100
+        102
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -3253,7 +3293,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        63
+        65
       ]
     ],
     "translation": "Modifier la taille de police de l'application."
@@ -3281,7 +3321,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        53
+        55
       ]
     ],
     "translation": "Modifiez vos préférences de langue."
@@ -3513,7 +3553,7 @@
     "origin": [
       [
         "src/views/settings/PermissionsSettings.tsx",
-        67
+        66
       ]
     ],
     "translation": "Effacez toutes les permissions personnalisées des membres afin que tous les membres héritent uniquement des permissions par défaut de leur rôle."
@@ -3529,7 +3569,7 @@
       ],
       [
         "src/views/settings/PermissionsSettings.tsx",
-        80
+        79
       ]
     ],
     "translation": "Effacer les permissions personnalisées"
@@ -3625,7 +3665,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        434
+        454
       ]
     ],
     "translation": ""
@@ -3906,7 +3946,7 @@
     "origin": [
       [
         "src/views/settings/PermissionsSettings.tsx",
-        56
+        55
       ]
     ],
     "translation": "Configurez les actions autorisées pour chaque rôle d'espace de travail. Ces permissions s'appliquent à tous les membres ayant ce rôle."
@@ -4305,7 +4345,6 @@
     "translation": ""
   },
   "z7So5i": {
-    "translation": "",
     "message": "Could not upload the image. Please try again.",
     "placeholders": {},
     "comments": [],
@@ -4314,7 +4353,8 @@
         "src/hooks/useCardImageUpload.ts",
         60
       ]
-    ]
+    ],
+    "translation": ""
   },
   "b9XOHo": {
     "message": "Create {0}",
@@ -4457,7 +4497,6 @@
     "translation": "Créer un nouveau {0}"
   },
   "JeWYQB": {
-    "translation": "",
     "message": "Create new card",
     "placeholders": {},
     "comments": [],
@@ -4466,10 +4505,10 @@
         "src/views/board/index.tsx",
         1186
       ]
-    ]
+    ],
+    "translation": ""
   },
   "H+o4D2": {
-    "translation": "",
     "message": "Create new column",
     "placeholders": {},
     "comments": [],
@@ -4478,7 +4517,8 @@
         "src/views/board/index.tsx",
         152
       ]
-    ]
+    ],
+    "translation": ""
   },
   "okpxfB": {
     "message": "Create new key",
@@ -4639,7 +4679,7 @@
     "origin": [
       [
         "src/views/settings/components/Avatar.tsx",
-        253
+        249
       ]
     ],
     "translation": "Recadrer votre avatar"
@@ -4716,7 +4756,7 @@
     "origin": [
       [
         "src/views/settings/PermissionsSettings.tsx",
-        64
+        63
       ]
     ],
     "translation": "Permissions personnalisées"
@@ -4939,11 +4979,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        70
+        72
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        80
+        82
       ],
       [
         "src/views/settings/components/DeleteAccountConfirmation.tsx",
@@ -5051,11 +5091,11 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        85
+        104
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        96
+        115
       ]
     ],
     "translation": "Supprimer l'espace de travail"
@@ -5773,7 +5813,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        73
+        74
       ]
     ],
     "translation": "Visibilité de l'e-mail"
@@ -5953,6 +5993,18 @@
       ]
     ],
     "translation": "Erreur"
+  },
+  "Cw5d/3": {
+    "translation": "",
+    "message": "Error archiving workspace",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/ArchiveWorkspaceConfirmation.tsx",
+        39
+      ]
+    ]
   },
   "55xJ/O": {
     "message": "Error Changing Password",
@@ -6171,11 +6223,11 @@
     "origin": [
       [
         "src/views/settings/components/Avatar.tsx",
-        69
+        68
       ],
       [
         "src/views/settings/components/Avatar.tsx",
-        199
+        195
       ]
     ],
     "translation": "Erreur lors du téléchargement de l'image de profil"
@@ -6435,11 +6487,11 @@
     "origin": [
       [
         "src/views/board/components/AreaLanesView.tsx",
-        244
+        250
       ],
       [
         "src/views/board/components/AreaLanesView.tsx",
-        249
+        255
       ]
     ],
     "translation": ""
@@ -6583,7 +6635,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        60
+        62
       ]
     ],
     "translation": "Taille de police"
@@ -7115,7 +7167,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        397
+        417
       ]
     ],
     "translation": ""
@@ -7127,7 +7179,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        403
+        423
       ]
     ],
     "translation": ""
@@ -7139,10 +7191,22 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        409
+        429
       ]
     ],
     "translation": ""
+  },
+  "6AhOxt": {
+    "translation": "",
+    "message": "Hides the workspace from every member without deleting anything. It can be restored later.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/WorkspaceSettings.tsx",
+        89
+      ]
+    ]
   },
   "yx/fMc": {
     "message": "High",
@@ -7349,7 +7413,6 @@
     "translation": "Idées pour améliorer cette page..."
   },
   "xYrhQc": {
-    "translation": "",
     "message": "Image too large",
     "placeholders": {},
     "comments": [],
@@ -7358,10 +7421,10 @@
         "src/hooks/useCardImageUpload.ts",
         24
       ]
-    ]
+    ],
+    "translation": ""
   },
   "0TfFAy": {
-    "translation": "",
     "message": "Images can have up to 20 MB.",
     "placeholders": {},
     "comments": [],
@@ -7370,7 +7433,8 @@
         "src/hooks/useCardImageUpload.ts",
         25
       ]
-    ]
+    ],
+    "translation": ""
   },
   "l3s5ri": {
     "message": "Import",
@@ -7759,6 +7823,18 @@
     "translation": "Inviter des membres nécessite un forfait Team. Vous serez redirigé pour mettre à niveau votre espace de travail.",
     "obsolete": true
   },
+  "OaudRu": {
+    "translation": "",
+    "message": "It disappears for every member, including you. Boards, cards and comments are kept and the workspace can be restored later.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/ArchiveWorkspaceConfirmation.tsx",
+        53
+      ]
+    ]
+  },
   "c9AJhn": {
     "message": "Join workspace",
     "placeholders": {},
@@ -7938,7 +8014,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        50
+        52
       ]
     ],
     "translation": "Langue"
@@ -8917,7 +8993,6 @@
     "translation": "Nouvelle checklist"
   },
   "xBAmAc": {
-    "translation": "",
     "message": "New column",
     "placeholders": {},
     "comments": [],
@@ -8926,7 +9001,8 @@
         "src/views/board/index.tsx",
         1168
       ]
-    ]
+    ],
+    "translation": ""
   },
   "WYwN1G": {
     "message": "New import",
@@ -9151,7 +9227,7 @@
       ],
       [
         "src/views/board/components/AreaLanesView.tsx",
-        131
+        137
       ],
       [
         "src/views/reports/index.tsx",
@@ -9267,7 +9343,7 @@
     "origin": [
       [
         "src/views/board/components/AreaLanesView.tsx",
-        203
+        209
       ]
     ],
     "translation": ""
@@ -9575,7 +9651,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        73
+        75
       ]
     ],
     "translation": "Une fois votre compte supprimé, il n'y a pas de retour en arrière possible. Cette action ne peut pas être annulée."
@@ -9587,7 +9663,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        88
+        107
       ]
     ],
     "translation": "Une fois votre espace de travail supprimé, il n'y a pas de retour en arrière possible. Cette action ne peut pas être annulée."
@@ -9711,7 +9787,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        424
+        444
       ]
     ],
     "translation": ""
@@ -10256,7 +10332,7 @@
     "origin": [
       [
         "src/views/settings/components/Avatar.tsx",
-        70
+        69
       ]
     ],
     "translation": "Veuillez sélectionner un fichier à télécharger."
@@ -10455,8 +10531,12 @@
         167
       ],
       [
+        "src/views/settings/components/ArchiveWorkspaceConfirmation.tsx",
+        40
+      ],
+      [
         "src/views/settings/components/Avatar.tsx",
-        200
+        196
       ],
       [
         "src/views/settings/components/DeleteAccountConfirmation.tsx",
@@ -10741,7 +10821,7 @@
     "origin": [
       [
         "src/views/settings/components/Avatar.tsx",
-        189
+        185
       ]
     ],
     "translation": "Photo de profil mise à jour"
@@ -10925,11 +11005,11 @@
     "origin": [
       [
         "src/views/board/components/AreaLanesView.tsx",
-        243
+        249
       ],
       [
         "src/views/board/components/AreaLanesView.tsx",
-        248
+        254
       ]
     ],
     "translation": ""
@@ -11393,7 +11473,7 @@
       ],
       [
         "src/views/settings/components/Avatar.tsx",
-        290
+        286
       ]
     ],
     "translation": "Enregistrer"
@@ -11789,7 +11869,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        93
+        95
       ]
     ],
     "translation": "Définissez un mot de passe pour activer la connexion par mot de passe."
@@ -11821,11 +11901,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        88
+        90
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        100
+        102
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -11957,7 +12037,7 @@
     "origin": [
       [
         "src/views/settings/PermissionsSettings.tsx",
-        49
+        48
       ]
     ],
     "translation": "Paramètres | Permissions"
@@ -11981,7 +12061,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        32
+        33
       ]
     ],
     "translation": "Paramètres | Espace de travail"
@@ -12009,7 +12089,7 @@
     "origin": [
       [
         "src/views/board/components/AreaLanesView.tsx",
-        371
+        377
       ]
     ],
     "translation": ""
@@ -13034,6 +13114,18 @@
       ]
     ],
     "translation": "La visibilité de votre tableau a été définie sur {0}."
+  },
+  "CMgXV4": {
+    "translation": "",
+    "message": "The workspace no longer appears for its members.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/ArchiveWorkspaceConfirmation.tsx",
+        24
+      ]
+    ]
   },
   "FEr96N": {
     "message": "Theme",
@@ -15173,7 +15265,7 @@
     "origin": [
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        64
+        65
       ]
     ],
     "translation": "Jour de début de semaine"
@@ -15354,6 +15446,18 @@
     ],
     "translation": "Espace de travail"
   },
+  "mXnq7/": {
+    "translation": "",
+    "message": "Workspace archived",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/settings/components/ArchiveWorkspaceConfirmation.tsx",
+        23
+      ]
+    ]
+  },
   "LTGE7Y": {
     "message": "Workspace created successfully. You can upgrade later in settings.",
     "placeholders": {},
@@ -15390,7 +15494,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        55
+        56
       ]
     ],
     "translation": "Description de l'espace de travail"
@@ -15482,7 +15586,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        36
+        37
       ]
     ],
     "translation": "Nom de l'espace de travail"
@@ -15546,7 +15650,7 @@
     "origin": [
       [
         "src/views/settings/PermissionsSettings.tsx",
-        53
+        52
       ]
     ],
     "translation": "Permissions de l'espace de travail"
@@ -15574,7 +15678,7 @@
       ],
       [
         "src/views/settings/WorkspaceSettings.tsx",
-        45
+        46
       ]
     ],
     "translation": "URL de l'espace de travail"
@@ -15662,7 +15766,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        92
+        94
       ]
     ],
     "translation": "Vous êtes sur le point de modifier votre mot de passe."
@@ -15837,7 +15941,7 @@
     "origin": [
       [
         "src/views/settings/PermissionsSettings.tsx",
-        86
+        85
       ]
     ],
     "translation": "Vous devez être administrateur pour gérer les permissions de l'espace de travail."
@@ -16073,7 +16177,7 @@
     "origin": [
       [
         "src/views/settings/components/Avatar.tsx",
-        190
+        186
       ]
     ],
     "translation": "Votre image de profil a été mise à jour."
