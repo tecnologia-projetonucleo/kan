@@ -556,6 +556,60 @@ export const workspaceRouter = createTRPCRouter({
 
       return { success: true };
     }),
+  setArchived: protectedProcedure
+    .meta({
+      openapi: {
+        summary: "Archive or unarchive a workspace",
+        method: "POST",
+        path: "/workspaces/{workspacePublicId}/archive",
+        description:
+          "Hides a workspace from every member's list, keeping its data; archived: false restores it",
+        tags: ["Workspaces"],
+        protect: true,
+      },
+    })
+    .input(
+      z.object({
+        workspacePublicId: z.string().min(12),
+        archived: z.boolean(),
+      }),
+    )
+    .output(z.object({ success: z.boolean(), archived: z.boolean() }))
+    .mutation(async ({ ctx, input }) => {
+      const userId = ctx.user?.id;
+
+      if (!userId)
+        throw new TRPCError({
+          message: `User not authenticated`,
+          code: "UNAUTHORIZED",
+        });
+
+      // getByPublicId also returns archived workspaces, so unarchive works.
+      const workspace = await workspaceRepo.getByPublicId(
+        ctx.db,
+        input.workspacePublicId,
+      );
+
+      if (!workspace)
+        throw new TRPCError({
+          message: `Workspace not found`,
+          code: "NOT_FOUND",
+        });
+
+      if (!(await isWorkspaceAdmin(ctx.db, userId, workspace.id)))
+        throw new TRPCError({
+          message: `Only workspace admins can archive a workspace`,
+          code: "FORBIDDEN",
+        });
+
+      await workspaceRepo.setArchived(ctx.db, {
+        workspaceId: workspace.id,
+        archived: input.archived,
+        userId,
+      });
+
+      return { success: true, archived: input.archived };
+    }),
   search: protectedProcedure
     .meta({
       openapi: {

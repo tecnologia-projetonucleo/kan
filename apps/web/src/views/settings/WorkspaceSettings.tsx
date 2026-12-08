@@ -11,6 +11,7 @@ import { usePermissions } from "~/hooks/usePermissions";
 import { useModal } from "~/providers/modal";
 import { useWorkspace } from "~/providers/workspace";
 import { api } from "~/utils/api";
+import { ArchiveWorkspaceConfirmation } from "./components/ArchiveWorkspaceConfirmation";
 import { DeleteWorkspaceConfirmation } from "./components/DeleteWorkspaceConfirmation";
 import UpdateWeekStartDayForm from "./components/UpdateWeekStartDayForm";
 import UpdateWorkspaceDescriptionForm from "./components/UpdateWorkspaceDescriptionForm";
@@ -82,6 +83,24 @@ export default function WorkspaceSettings() {
 
         <div className="border-t border-light-300 dark:border-dark-300">
           <h2 className="mb-4 mt-8 text-[14px] font-bold text-neutral-900 dark:text-dark-1000">
+            {t`Archive workspace`}
+          </h2>
+          <p className="mb-8 text-sm text-neutral-500 dark:text-dark-900">
+            {t`Hides the workspace from every member without deleting anything. It can be restored later.`}
+          </p>
+          <div className="mb-8 mt-4">
+            <Button
+              variant="secondary"
+              onClick={() => openModal("ARCHIVE_WORKSPACE")}
+              disabled={workspace.role !== "admin"}
+            >
+              {t`Archive workspace`}
+            </Button>
+          </div>
+        </div>
+
+        <div className="border-t border-light-300 dark:border-dark-300">
+          <h2 className="mb-4 mt-8 text-[14px] font-bold text-neutral-900 dark:text-dark-1000">
             {t`Delete workspace`}
           </h2>
           <p className="mb-8 text-sm text-neutral-500 dark:text-dark-900">
@@ -105,6 +124,12 @@ export default function WorkspaceSettings() {
         isVisible={isOpen && modalContentType === "DELETE_WORKSPACE"}
       >
         <DeleteWorkspaceConfirmation />
+      </Modal>
+      <Modal
+        modalSize="sm"
+        isVisible={isOpen && modalContentType === "ARCHIVE_WORKSPACE"}
+      >
+        <ArchiveWorkspaceConfirmation />
       </Modal>
       {/* Global modals */}
       <Modal
