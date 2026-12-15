@@ -3,6 +3,24 @@ import { z } from "zod";
 
 import type { KanClient } from "../client.js";
 
+export const CARD_PRIORITIES = ["urgent", "high", "normal", "low"] as const;
+// "dados" and "tecnologia" are still accepted by the API but were retired.
+export const CARD_AREAS = [
+  "produto",
+  "risco",
+  "sportbook",
+  "cassino",
+  "atendimento",
+  "criativo",
+  "crm",
+  "afiliado",
+  "financeiro",
+  "marketing",
+  "diretoria",
+  "administrativo",
+] as const;
+export const CARD_TYPES = ["bug", "improvement"] as const;
+
 export function registerCardTools(server: McpServer, client: KanClient): void {
   server.tool(
     "create_card",
@@ -27,6 +45,15 @@ export function registerCardTools(server: McpServer, client: KanClient): void {
         .enum(["start", "end"])
         .optional()
         .describe("Where to insert the card in the list (default: end)"),
+      priority: z
+        .enum(CARD_PRIORITIES)
+        .optional()
+        .describe("Priority (default normal)"),
+      area: z
+        .enum(CARD_AREAS)
+        .optional()
+        .describe("Responsible area. Required by the web screen, so always send it when known."),
+      type: z.enum(CARD_TYPES).optional().describe("Card type"),
     },
     async ({
       listPublicId,
@@ -36,6 +63,9 @@ export function registerCardTools(server: McpServer, client: KanClient): void {
       labelPublicIds,
       memberPublicIds,
       position,
+      priority,
+      area,
+      type,
     }) => {
       const data = await client.request("POST", "/cards", {
         listPublicId,
@@ -45,6 +75,9 @@ export function registerCardTools(server: McpServer, client: KanClient): void {
         labelPublicIds: labelPublicIds ?? [],
         memberPublicIds: memberPublicIds ?? [],
         position: position ?? "end",
+        priority,
+        area,
+        type,
       });
       return {
         content: [{ type: "text", text: JSON.stringify(data, null, 2) }],
@@ -66,7 +99,7 @@ export function registerCardTools(server: McpServer, client: KanClient): void {
 
   server.tool(
     "update_card",
-    "Update a card's title, description, due date, or move it to another list",
+    "Update a card's title, description, due date, priority, area or type, or move it to another list. Moving into a blocked, validation or done list requires a comment.",
     {
       cardPublicId: z.string().describe("The card's public ID"),
       title: z.string().optional().describe("New card title"),
@@ -80,13 +113,50 @@ export function registerCardTools(server: McpServer, client: KanClient): void {
         .string()
         .optional()
         .describe("Move card to this list (public ID)"),
+      index: z
+        .number()
+        .int()
+        .min(0)
+        .optional()
+        .describe("New position inside the list"),
+      priority: z
+        .enum(CARD_PRIORITIES)
+        .optional()
+        .describe("Priority (default normal)"),
+      area: z
+        .enum(CARD_AREAS)
+        .optional()
+        .describe("Responsible area. Required by the web screen, so always send it when known."),
+      type: z.enum(CARD_TYPES).optional().describe("Card type"),
+      comment: z
+        .string()
+        .optional()
+        .describe(
+          "Comment saved with the change. Required when moving into a blocked, validation or done list.",
+        ),
     },
-    async ({ cardPublicId, title, description, dueDate, listPublicId }) => {
+    async ({
+      cardPublicId,
+      title,
+      description,
+      dueDate,
+      listPublicId,
+      index,
+      priority,
+      area,
+      type,
+      comment,
+    }) => {
       const data = await client.request("PUT", `/cards/${cardPublicId}`, {
         title,
         description,
         dueDate,
         listPublicId,
+        index,
+        priority,
+        area,
+        type,
+        comment,
       });
       return {
         content: [{ type: "text", text: JSON.stringify(data, null, 2) }],

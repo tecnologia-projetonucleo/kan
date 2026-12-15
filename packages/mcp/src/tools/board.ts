@@ -147,7 +147,7 @@ export function registerBoardTools(server: McpServer, client: KanClient): void {
 
   server.tool(
     "update_board",
-    "Update a board's name, slug, visibility, or favorite status",
+    "Update a board's name, slug, visibility or favorite status, archive or restore it, or turn area lanes on or off (admin only)",
     {
       boardPublicId: z.string().describe("The board's public ID"),
       name: z.string().optional().describe("New board name"),
@@ -160,13 +160,31 @@ export function registerBoardTools(server: McpServer, client: KanClient): void {
         .boolean()
         .optional()
         .describe("Whether the board is favorited"),
+      isArchived: z
+        .boolean()
+        .optional()
+        .describe("true to archive, false to restore. Confirm with the user first."),
+      areaLanes: z
+        .boolean()
+        .optional()
+        .describe("Group cards in lanes by area"),
     },
-    async ({ boardPublicId, name, slug, visibility, isFavorite }) => {
+    async ({
+      boardPublicId,
+      name,
+      slug,
+      visibility,
+      isFavorite,
+      isArchived,
+      areaLanes,
+    }) => {
       const data = await client.request("PUT", `/boards/${boardPublicId}`, {
         name,
         slug,
         visibility,
         favorite: isFavorite,
+        isArchived,
+        areaLanes,
       });
       return {
         content: [{ type: "text", text: JSON.stringify(data, null, 2) }],

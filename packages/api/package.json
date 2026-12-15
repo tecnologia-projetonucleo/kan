@@ -63,6 +63,10 @@
     "./utils/paidWorkspaceCache": {
       "types": "./src/utils/paidWorkspaceCache.ts",
       "default": "./src/utils/paidWorkspaceCache.ts"
+    },
+    "./utils/mcpOAuth": {
+      "types": "./src/utils/mcpOAuth.ts",
+      "default": "./src/utils/mcpOAuth.ts"
     }
   },
   "license": "GPL-3.0",

@@ -78,6 +78,9 @@ describe("POST /api/mcp", () => {
       return undefined;
     });
     clearPaidWorkspaceCache();
+    (
+      globalThis as { kanMcpValidTokens?: Map<string, number> }
+    ).kanMcpValidTokens?.clear();
   });
 
   it("rejects a free-plan-only workspace on Kan Cloud with 403", async () => {
@@ -123,9 +126,33 @@ describe("POST /api/mcp", () => {
     const { req, res, statusSpy } = makeReqRes();
     await handler(req, res);
 
-    expect(request).not.toHaveBeenCalled();
+    // Only the key check runs; there is no plan check.
+    expect(request).toHaveBeenCalledTimes(1);
+    expect(request).toHaveBeenCalledWith("GET", "/users/me");
     expect(statusSpy).not.toHaveBeenCalledWith(403);
     expect(connect).toHaveBeenCalled();
+  });
+
+  it("answers 401 with the OAuth metadata when a self-hosted key is invalid", async () => {
+    mockedEnv.mockImplementation((key: string) => {
+      if (key === "NEXT_PUBLIC_BASE_URL") return "https://kan.example.com";
+      if (key === "NEXT_PUBLIC_KAN_ENV") return "self-hosted";
+      return undefined;
+    });
+    const { KanApiError } = await import("@kan.bn/mcp/client");
+    request.mockRejectedValueOnce(
+      new KanApiError(401, "Unauthorized", { message: "UNAUTHORIZED" }),
+    );
+
+    const { req, res, statusSpy } = makeReqRes();
+    await handler(req, res);
+
+    expect(statusSpy).toHaveBeenCalledWith(401);
+    expect(res.setHeader).toHaveBeenCalledWith(
+      "WWW-Authenticate",
+      'Bearer realm="kan", error="invalid_token", resource_metadata="https://kan.example.com/.well-known/oauth-protected-resource/api/mcp"',
+    );
+    expect(connect).not.toHaveBeenCalled();
   });
 
   it("strips a trailing slash from NEXT_PUBLIC_BASE_URL", async () => {
