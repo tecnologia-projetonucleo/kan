@@ -9,6 +9,17 @@ const OAUTH_DISCOVERY_PATHS = new Set([
   "/.well-known/oauth-authorization-server",
 ]);
 
+function oauthDiscoveryKind(pathname: string) {
+  if (pathname === "/.well-known/oauth-authorization-server")
+    return "authorization-server";
+  if (
+    pathname === "/.well-known/oauth-protected-resource" ||
+    pathname === "/.well-known/oauth-protected-resource/api/mcp"
+  )
+    return "protected-resource";
+  return null;
+}
+
 function resolveLoginUrl(request: NextRequest) {
   const publicBaseUrl = env("NEXT_PUBLIC_BASE_URL");
 
@@ -34,6 +45,15 @@ export function middleware(request: NextRequest) {
     return new NextResponse(null, { status: 404 });
   }
 
+  // OAuth discovery for the hosted MCP login (served by /api/oauth/metadata).
+  const discovery = oauthDiscoveryKind(request.nextUrl.pathname);
+  if (discovery && !(host && MCP_HOSTNAMES.has(host))) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/api/oauth/metadata/${discovery}`;
+    url.search = "";
+    return NextResponse.rewrite(url);
+  }
+
   if (request.nextUrl.pathname === "/" && host && MCP_HOSTNAMES.has(host)) {
     const url = request.nextUrl.clone();
     url.pathname = "/api/mcp";
@@ -53,6 +73,7 @@ export const config = {
   matcher: [
     "/",
     "/.well-known/oauth-protected-resource",
+    "/.well-known/oauth-protected-resource/api/mcp",
     "/.well-known/oauth-authorization-server",
   ],
 };

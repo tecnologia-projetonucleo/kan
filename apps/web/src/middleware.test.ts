@@ -127,4 +127,24 @@ describe("middleware", () => {
 
     expect(response.status).not.toBe(404);
   });
+
+  it.each([
+    ["/.well-known/oauth-authorization-server", "authorization-server"],
+    ["/.well-known/oauth-protected-resource", "protected-resource"],
+    ["/.well-known/oauth-protected-resource/api/mcp", "protected-resource"],
+  ])("serves %s from the OAuth metadata route", (path, kind) => {
+    mockedEnv.mockImplementation((key) => {
+      if (key === "NEXT_PUBLIC_KAN_ENV") return "self-hosted";
+    });
+
+    const response = middleware(
+      new NextRequest(`http://localhost:3000${path}`, {
+        headers: { host: "kanban.example.com" },
+      }),
+    );
+
+    expect(response.headers.get("x-middleware-rewrite")).toBe(
+      `http://localhost:3000/api/oauth/metadata/${kind}`,
+    );
+  });
 });
