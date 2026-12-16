@@ -49,11 +49,7 @@ interface Props {
   hasPassword: boolean;
 }
 
-// TEMPORARIO: a troca de senha nao pede a senha atual. Reverter depois.
-export function ChangePasswordFormConfirmation({
-  hasPassword: _hasPassword,
-}: Props) {
-  const hasPassword = false;
+export function ChangePasswordFormConfirmation({ hasPassword }: Props) {
   const { closeModal } = useModal();
   const { showPopup } = usePopup();
   const router = useRouter();
