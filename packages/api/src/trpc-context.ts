@@ -43,6 +43,15 @@ const createAuthWithHeaders = (
           headers,
           body: { newPassword: input.newPassword },
         }),
+      // TEMPORARIO: troca a senha sem pedir a atual. Reverter depois.
+      overwritePassword: async (input: {
+        userId: string;
+        newPassword: string;
+      }) => {
+        const authCtx = await auth.$context;
+        const hash = await authCtx.password.hash(input.newPassword);
+        await authCtx.internalAdapter.updatePassword(input.userId, hash);
+      },
     },
   };
 };
