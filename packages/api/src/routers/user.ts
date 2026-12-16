@@ -157,23 +157,10 @@ export const userRouter = createTRPCRouter({
       }
 
       if (existing.hasPassword) {
-        // TEMPORARIO: permite trocar a senha sem a atual, so com sessao de
-        // navegador (nunca por chave de API). Reverter depois.
-        if (
-          ctx.transport !== "trpc" ||
-          ctx.headers.get("authorization") ||
-          ctx.headers.get("x-api-key")
-        ) {
-          throw new TRPCError({
-            message: `Password already set; use change password instead`,
-            code: "BAD_REQUEST",
-          });
-        }
-        await ctx.auth.api.overwritePassword({
-          userId,
-          newPassword: input.newPassword,
+        throw new TRPCError({
+          message: `Password already set; use change password instead`,
+          code: "BAD_REQUEST",
         });
-        return { success: true };
       }
 
       try {
